@@ -151,6 +151,7 @@ How companies do authorization at scale.
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) - Framework for autonomous AI agents focusing on overprivileged non-human identities (NHI) and delegated privilege abuse.
 - [Insecure Direct Object References (IDOR)](https://portswigger.net/web-security/access-control/idor) - One of the most common access control vulnerabilities.
 - [CISA/NSA IDOR Advisory](https://www.theregister.com/2023/07/29/cisa_nsa_idor_australia/) - Joint advisory on IDOR prevalence.
+- [PermissionProof](https://github.com/uniqueopensource/permissionproof) - Developer-preview tool that compares authorization test evidence across the frontend, API, and database against a shared contract.
 
 ## Articles & Tutorials
 
