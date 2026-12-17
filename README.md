@@ -58,6 +58,7 @@ Inspired by Google Zanzibar, Google's global authorization system built around r
 - Cerbos - Has AuthZEN PDP API support. See [General Purpose](#general-purpose).
 - [Topaz](https://www.topaz.sh/) - Has AuthZEN evaluation API support. See [Zanzibar-Based](#zanzibar-based).
 - [Keycloak](https://www.keycloak.org/2026/05/authzen-as-experimental-feature) - Ships experimental AuthZEN PDP support as of Keycloak 26.7, exposing the evaluation API and `/.well-known/authzen-configuration`.
+- [Raivana](https://github.com/michaelcgood/raivana) - Open-source AuthZEN 1.0 PDP for MCP tool calls (`raivana serve-authzen`) implementing the COAZ-MCP draft binding, batch evaluations and ARAP step-up, with decisions compiled from plain-English policy to Rego or Cedar.
 
 ### Language-Specific Libraries
 
