@@ -116,6 +116,15 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${css}</style>
+<!-- page views, counted without cookies; the host is in the path because every site shares one GoatCounter account -->
+<script>
+  window.goatcounter = { path: (p) => location.host + p };
+</script>
+<script
+  async
+  data-goatcounter="https://kanywst.goatcounter.com/count"
+  src="https://gc.zgo.at/count.js"
+></script>
 </head>
 <body>
 <a class="skip" href="#list">Skip to the list</a>
