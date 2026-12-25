@@ -123,7 +123,9 @@ const html = `<!doctype html>
 <script
   async
   data-goatcounter="https://kanywst.goatcounter.com/count"
-  src="https://gc.zgo.at/count.js"
+  src="https://gc.zgo.at/count.v5.js"
+  integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+  crossorigin="anonymous"
 ></script>
 </head>
 <body>
