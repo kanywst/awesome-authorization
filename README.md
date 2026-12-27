@@ -31,6 +31,7 @@
 - [Open Policy Administration Layer (OPAL)](https://github.com/permitio/opal) - Keeps policies and data in sync across policy engines in real time.
 - [Pomerium](https://www.pomerium.com/) - Identity-aware reverse proxy that enforces context-aware authorization policies.
 - [Biscuit](https://www.biscuitsec.org/) - Capability-based authorization token format with Datalog policies, offline verification, and bearer-side attenuation.
+- [AIGov Core](https://github.com/AIGovDev/aigov-core) - Self-hosted Rust runtime for deterministic authorization of registered AI-agent tool calls and verifiable execution evidence.
 
 ### Zanzibar-Based
 
