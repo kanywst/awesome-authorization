@@ -26,7 +26,7 @@ Entries should be about authorization and meet the standard for their type:
 - Tools and libraries: released in the last 12 months and used outside the author's organization. Roughly 500+ stars for libraries and engines, 200+ for other tools.
 - Hosted services: authorization is the main product.
 - Specifications: published by a standards body or adopted by a working group, with a production implementation.
-- Articles and talks: design or implementation detail not covered by current entries.
+- Articles, talks, and books: design or implementation detail not covered by current entries.
 
 Exceptions are up to the maintainer.
 
