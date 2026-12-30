@@ -163,7 +163,6 @@ How companies do authorization at scale.
 - [Why Google Zanzibar Shines at Building Authorization](https://workos.com/blog/google-zanzibar-authorization) - What makes Zanzibar a good fit for app authz.
 - [Cloudflare - The Agent Access Model](https://blog.cloudflare.com/the-agent-access-model/) - Reference architecture for AI agents that authorizes every action against its task and accumulated state, enforced in the harness and network instead of the prompt.
 - [Multi-Tenant Permissions Done Right](https://workos.com/blog/multi-tenant-permissions-slack-notion-linear) - Patterns extracted from how Slack, Notion, and Linear handle role explosion at scale.
-- [Cloudflare - Managed OAuth for Access](https://blog.cloudflare.com/managed-oauth-for-access/) - Uses RFCs 7591, 7636, and 9728 to make internal apps agent-ready with per-user attribution instead of shared service accounts, avoiding the confused deputy problem.
 
 ## Videos & Talks
 
