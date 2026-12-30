@@ -21,12 +21,24 @@ Please ensure your pull request adheres to the following guidelines:
 
 ## Quality Standards
 
-To be included, a resource should meet at least one of the following criteria:
+Entries should be about authorization and meet the standard for their type:
 
-- Actively maintained (for tools and frameworks)
-- Provides unique insight or information (for articles and talks)
-- Widely referenced in the authorization community
-- Represents a notable implementation or case study
+- Tools and libraries: released in the last 12 months and used outside the author's organization. Roughly 500+ stars for libraries and engines, 200+ for other tools.
+- Hosted services: authorization is the main product.
+- Specifications: published by a standards body or adopted by a working group, with a production implementation.
+- Articles and talks: design or implementation detail not covered by current entries.
+
+Exceptions are up to the maintainer.
+
+## Not Accepted
+
+- New, pre-alpha, or experimental projects. Feel free to resubmit once they are stable and in use.
+- Projects that overlap with an existing entry, unless you propose replacing it and explain why.
+- Products mainly for authentication, SSO, SCIM, or identity governance.
+- MCP or AI gateways.
+- Product pitches, introductory articles, and vendor comparisons.
+
+If you are affiliated with the resource, please say so in the pull request.
 
 ## Code of Conduct
 

@@ -6,4 +6,6 @@
 - [ ] The entry follows the format: `[Name](link) - Description.`
 - [ ] The description is clear, concise, and ends with a period.
 - [ ] I have checked for duplicate entries.
+- [ ] The entry meets the [quality standards](../CONTRIBUTING.md#quality-standards).
+- [ ] I have disclosed any affiliation with the resource.
 - [ ] The link is working and points to the correct resource.
