@@ -110,7 +110,7 @@ Inspired by Google Zanzibar, Google's global authorization system built around r
 - [Oso](https://www.osohq.com/oso-for-apps) - Managed authorization using the Polar policy language. Acquired by Tiny in 2026.
 - [Cerbos Hub](https://www.cerbos.dev/product-cerbos-hub) - Managed Cerbos policy deployment and testing.
 - [Amazon Verified Permissions](https://aws.amazon.com/verified-permissions/) - Managed Cedar-based authorization service by AWS.
-- [WorkOS FGA](https://workos.com/docs/fga) - Fine-grained authorization built on the Warrant engine.
+- [WorkOS FGA](https://workos.com/docs/fga) - Hierarchical, resource-scoped RBAC for B2B SaaS by WorkOS.
 - [Axiomatics](https://www.axiomatics.com/) - Enterprise ABAC platform. Acquired by Leonardo in 2025.
 - [PlainID](https://www.plainid.com/) - Policy-based access control for enterprises. Acquired by Entrust in 2026.
 
