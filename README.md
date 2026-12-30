@@ -140,7 +140,7 @@ How companies do authorization at scale.
 - [AppsFlyer Microservices Authorization](https://medium.com/appsflyerengineering/authorization-solution-for-microservices-architecture-a2ac0c3c510b) - Authz patterns in microservices.
 - [Ubicloud ABAC Learnings](https://www.ubicloud.com/blog/learnings-from-building-a-simple-authorization-system-abac) - Lessons from building a simple ABAC system.
 - [Slack Role Management](https://slack.engineering/role-management-at-slack/) - Slack's transition from coarse roles to granular RBAC with a dedicated Go permissions service.
-- [Notion Custom Agent Security](https://www.notion.com/blog/how-we-built-security-into-custom-agents) - Permission model for AI agents acting on behalf of users in shared workspaces.
+- [Figma Agent Authorization](https://www.figma.com/blog/how-we-secure-figmas-multiplayer-agent-platform/) - Per-prompt tokens for AI agents limited by workload and file, with file scope enforced in the central permissions system instead of in each endpoint.
 - [Infisical Folder-Based RBAC](https://infisical.com/blog/folder-based-rbac) - Why Infisical layered folder grants onto its CASL-based roles instead of migrating to Zanzibar, including cache invalidation.
 
 ## Security
