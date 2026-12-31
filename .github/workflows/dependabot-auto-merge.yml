@@ -1,0 +1,81 @@
+name: Dependabot auto-merge
+
+# Merges every Dependabot update, majors and GitHub Actions included, once the
+# workflows on the pull request have passed.
+on:
+  workflow_run:
+    # Every workflow that runs on pull requests. The last one to finish merges.
+    workflows:
+      - CI
+      - Awesome Lint
+      - Pages
+      - Claude review
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge if it is safe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          # Workflows that run on every pull request.
+          REQUIRED: '["CI"]'
+        run: |
+          set -euo pipefail
+          skip() { echo "Not merging: $1"; exit 0; }
+
+          pr=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/pulls" \
+            --jq '[.[] | select(.state == "open" and .user.login == "dependabot[bot]")][0].number // empty')
+          [ -n "$pr" ] || skip "no open Dependabot PR for $HEAD_SHA"
+
+          # Merge only the commit that was tested, and only if Dependabot wrote all of it.
+          [ "$(gh api "repos/$GH_REPO/pulls/$pr" --jq .head.sha)" = "$HEAD_SHA" ] || skip "PR #$pr has a newer commit"
+          commits=$(gh api --paginate "repos/$GH_REPO/pulls/$pr/commits" | jq -s add)
+          jq -e 'all(.[]; .author.login == "dependabot[bot]" and .commit.verification.verified)' <<<"$commits" >/dev/null ||
+            skip "PR #$pr has a commit that Dependabot did not sign"
+
+          # Newest run of each workflow. The ones in REQUIRED must have passed. The rest
+          # have path filters or skip Dependabot, so they may be missing or skipped.
+          check_runs() {
+            local runs blocked
+            runs=$(gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$HEAD_SHA&event=pull_request" | jq -s 'map(.workflow_runs) | add')
+            blocked=$(jq -r --argjson required "$REQUIRED" 'group_by(.workflow_id) | map(max_by(.id)) |
+              ($required - map(select(.conclusion == "success").name) | map("\(.) has not passed")) +
+              map(select(.conclusion | IN("success", "skipped", "neutral") | not) | "\(.name) is \(.conclusion // .status)") |
+              unique | join(", ")' <<<"$runs")
+            [ -z "$blocked" ] || skip "PR #$pr: $blocked"
+          }
+          check_runs
+          # Look again in case a workflow was still being queued.
+          sleep 30
+          check_runs
+
+          check_state() {
+            local state
+            state=$(gh pr view "$pr" --json mergeStateStatus --jq .mergeStateStatus)
+            case "$state" in
+              BEHIND) skip "PR #$pr is behind the base branch and needs a rebase" ;;
+              BLOCKED) echo "::warning::PR #$pr is green, but the branch rules hold it back"; exit 0 ;;
+            esac
+          }
+          check_state
+          if ! gh pr merge "$pr" --squash --match-head-commit "$HEAD_SHA"; then
+            # Another run may have merged it already, or another pull request came in between.
+            [ "$(gh pr view "$pr" --json state --jq .state)" != MERGED ] || exit 0
+            sleep 10
+            check_state
+            exit 1
+          fi
