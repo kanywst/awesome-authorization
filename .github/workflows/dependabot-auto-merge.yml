@@ -7,6 +7,8 @@ on:
     # Every workflow that runs on pull requests. The last one to finish merges.
     workflows:
       - CI
+      - Awesome Lint
+      - Pages
       - Claude review
     types: [completed]
 
