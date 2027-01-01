@@ -18,6 +18,7 @@ jobs:
   merge:
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/') &&
       github.event.workflow_run.actor.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -31,6 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           # Workflows that run on every pull request.
           REQUIRED: '["CI"]'
         run: |
@@ -79,3 +81,6 @@ jobs:
             check_state
             exit 1
           fi
+          # GitHub does not delete the branch after a merge made with GITHUB_TOKEN, and
+          # Dependabot does not always clean up either.
+          gh api --silent -X DELETE "repos/$GH_REPO/git/refs/heads/$HEAD_BRANCH" || echo "::warning::could not delete $HEAD_BRANCH"
